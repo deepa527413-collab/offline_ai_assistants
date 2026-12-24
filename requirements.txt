@@ -1,0 +1,7 @@
+
+Flask
+vosk
+soundfile
+numpy
+pyttsx3
+requests

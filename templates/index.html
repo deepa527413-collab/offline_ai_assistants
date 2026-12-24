@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>✦ Offline AI</h2>
+        <p class="muted">Personal Assistant</p>
+
+        <button class="side-button" onclick="showSection('chat')">💬 Chat</button>
+        <button class="side-button" onclick="showSection('history')">🕘 History</button>
+        <button class="side-button" onclick="showSection('notes')">📝 Notes</button>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            Local Assistant
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>AI Voice Assistant</h1>
+                <p class="muted">Your personal offline AI companion</p>
+            </div>
+
+            <button class="theme-button" onclick="toggleTheme()">☀ / ☾</button>
+        </header>
+
+        <section id="chatSection" class="section">
+
+            <div class="hero">
+                <div class="orb">✦</div>
+                <h2>How can I help you?</h2>
+                <p>Talk or type to your offline AI assistant.</p>
+            </div>
+
+            <div class="status-card">
+                <span class="status-dot"></span>
+                <span id="statusText">Checking local AI...</span>
+            </div>
+
+            <div id="chatBox" class="chat-box">
+                <div class="message bot">
+                    Hello! I am your Offline AI Assistant.
+                </div>
+            </div>
+
+            <div class="voice-panel">
+                <button id="micButton" class="mic-button" onclick="startVoice()">
+                    🎤
+                </button>
+                <p id="micStatus">Click microphone to speak</p>
+            </div>
+
+            <div class="input-area">
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Ask me anything..."
+                    onkeydown="if(event.key==='Enter') sendMessage()"
+                >
+                <button onclick="sendMessage()">Send ➤</button>
+            </div>
+
+        </section>
+
+        <section id="historySection" class="section hidden">
+            <h2>Conversation History</h2>
+            <div id="historyList"></div>
+        </section>
+
+        <section id="notesSection" class="section hidden">
+            <h2>Smart Notes</h2>
+            <div id="notesList"></div>
+            <p class="muted">Save a note by typing: note your message</p>
+        </section>
+
+        <footer>
+            <p>Offline AI Assistant • Powered by Local AI</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}?v=2"></script>
+</body>
+</html>
