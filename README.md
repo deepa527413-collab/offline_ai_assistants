@@ -1,3 +1,4 @@
+output:http://127.0.0.1:5000
 🤖 OFFLINE AI ASSISTANT
 
 Your Personal AI. Your Device. Your Privacy.
